@@ -349,7 +349,7 @@ function tryck(k, b) {
     skicka('round_done', Math.round(((S.niva * 5 + S.i + 1) / D.ANTAL) * 100));
     visaPrickar();
     layout();
-    setTimeout(function () { if (S.klar) stegaVidare(); }, 2400);
+    setTimeout(function () { if (S.klar) stegaVidare(); }, 3200);
     return;
   }
   S.fel += 1;
@@ -371,7 +371,7 @@ function tryck(k, b) {
   if (ratt) ratt.classList.add('pulse');
   visaPrickar();
   layout();
-  setTimeout(function () { if (S.klar) stegaVidare(); }, 2800);
+  setTimeout(function () { if (S.klar) stegaVidare(); }, 3600);
 }
 
 function stegaVidare() {
