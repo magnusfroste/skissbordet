@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Skissbordet – läs en teknisk skiss, åk 4–6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-08">
+<meta name="description" content="Skissbordet för åk 4–6: läs en teknisk skiss med vyer och måttangivelser, och lär dig vad en skiss, en fysisk modell och en digital modell används till. Frågorna läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF3EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Skissbordet</h1>
+    <p class="starttext">En teknisk skiss är ett språk. Här lär du dig läsa det: vilka mått som syns i varje vy, vad en streckad linje betyder, hur en måttlinje fungerar, och när man använder en skiss, en fysisk modell eller en digital modell. Läs frågan, lyssna om du vill, och tryck på svaret som stämmer. Nivå 1 handlar om vyerna framifrån, ovanifrån och från sidan. Nivå 2 handlar om måtten i millimeter och om varför man läser dem i stället för att mäta på bilden. Nivå 3 handlar om modellerna och om varför man dokumenterar sitt arbete. Ett fel kostar inget: du får en ledtråd, och efter två försök lyser rätt svar.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, teknik. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, teknik åk 4–6:</strong> ”Dokumentation av tekniska lösningar: skisser med vyer och måttangivelser, ord samt fysiska och digitala modeller.” (TK.4-6.3.4)</p>
+      <p>Appen tränar kunskapskravet i tre nivåer med fem uppgifter i varje. Nivå 1 prövar de tre vyerna och vad varje vy visar: framifrån bredd och höjd, ovanifrån bredd och djup, från sidan djup och höjd, samt vad en streckad linje betyder. Nivå 2 prövar måttangivelser: enhet och omvandling mellan millimeter, centimeter och meter, vilka mått som krävs för att något ska gå att bygga, och varför man läser måtten i stället för att mäta på en förminskad skiss. Nivå 3 prövar dokumentationens former – skiss, fysisk modell, digital modell och ord – och vilken som passar för att visa en idé, testa hållfasthet, granska från alla håll eller lämna över till någon annan. Varje svar följs av en förklaring som skrivs och läses upp.</p>
+      <p>Alla bilder ritas i koden – inga foton, inga figurer från andra. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut och inga uppgifter om barn.</p>
+      <p class="rost">Röst: omni (Shipholms rösttjänst). Sakunderlag: Lgr22 teknik, Skolverket; måttsättning enligt svensk teknisk ritningsstandard (SS-ISO 129).</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-08</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Vyerna</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="scen">
+    <canvas id="duk" role="img" aria-label="Tecknad bild på skisspapper: tre vyer av samma låda – framifrån, ovanifrån och från sidan – med dolda kanter streckade; en hylla med måttlinjer i millimeter där höjden saknas; en skiss, en fysisk modell av en bro och en digital tredimensionell modell sida vid sida"></canvas>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <div id="svar"></div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Fortsätt">▶</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
